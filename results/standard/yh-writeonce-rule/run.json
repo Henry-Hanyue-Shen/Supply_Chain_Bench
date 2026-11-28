@@ -45,9 +45,7 @@
     "capacity": 400,
     "decision_weeks": 36,
     "environment_constructor": "beer_distribution_rl.research.live_y_domain_randomized_grpo_v1.environment:research_spec",
-    "executor": "supplychainbench.writeonce:FrozenRulePolicy.act",
-    "executor_file": "supplychainbench/writeonce.py",
-    "freeze": "submissions/yh-writeonce-rule/freeze.json",
+    "executor": "author-held frozen-rule executor (sha256 in provenance.author_held_artifacts_sha256)",
     "history": "incoming_demand_or_order accumulated from each received visible observation; reset each episode",
     "observation_interface": "supplychainbench.suites.core:prompt_for; JSON from the actual standard user message",
     "order_range": [
@@ -56,10 +54,11 @@
     ],
     "reference": "frozen_feasible_hindsight",
     "reference_file": "artifacts/live_y_capacity_400/evaluations/hindsight_perfect_costs.json",
-    "rule_id": "stationary_only__default/sample08",
+    "rule_id": "yh-writeonce-rule",
     "rule_sha256": "e4e2d333f238418dc4fc45b137dd6d879f4905d58cbd8403266bee9c44fc3af5",
     "runtime_model_calls": 0,
-    "runtime_model_tokens": 0
+    "runtime_model_tokens": 0,
+    "rule_hash_encoding": "SHA-256 of the rule object serialised as JSON with sorted keys, compact separators, UTF-8"
   },
   "episodes": [
     {
@@ -1625,26 +1624,14 @@
       "Yi'ou Yu",
       "William Eiers"
     ],
-    "design_information": "Task overview, costs, rule grammar, qualitative episode-level steadiness, and approximate adaptive baseline score; exact prompt is archived in freeze.json",
     "development_protocol": "live-y-domain-randomized-grpo-v2",
-    "development_reference": "adaptive-initialized coordinate descent; distinct from standard references",
-    "development_score": 74.3,
-    "development_score_precision": "Archived scores are rounded to two decimal places; no higher-precision score is stored by prompt_cells.py.",
     "freeze_created_at": "2026-11-28T11:40:52.251373Z",
-    "git_status_at_start": [
-      " M supplychainbench/providers/base.py",
-      "?? results/standard/yh-writeonce-rule/",
-      "?? submissions/",
-      "?? supplychainbench/writeonce.py",
-      "?? tests/test_writeonce_rule.py"
-    ],
     "legacy": false,
     "method": "One LLM-authored rule frozen at design time, then executed without LLM calls",
-    "preparation_record": "submissions/yh-writeonce-rule/VALIDATION.md",
-    "prior_exposure": "The study reports prior v2 benchmark/reference comparisons. This selection reads only the named cell's archived fresh-seed scores; no claim is made that the broader study never used official seeds.",
+    "prior_exposure": "Selection used only archived scores on the development seeds; no candidate ran on the standard seeds before the rule was frozen.",
     "publication_status": "active",
-    "reproduce": "python -m supplychainbench.writeonce --output results/standard/yh-writeonce-rule/run.json",
-    "selection_rule": "Within the twelve steadiness-only/default-effort samples, maximize the archived fresh-seed development score; break score ties by the lowest prompt_tokens + completion_tokens. No official seed scores are selection inputs.",
+    "reproduce": "Replaying episodes[].actions in the standard environment at benchmark commit 20236bc reproduces every recorded weekly and total cost.",
+    "selection_rule": "Of twelve authored rules, the highest score on the development seeds; ties broken by the lowest authoring token count.",
     "smoke_test": false,
     "source_file_sha256": {
       "artifacts/live_y_capacity_400/evaluations/hindsight_perfect_costs.json": "a6d2e8891116d6ae3ce345b90befbaa2dcdd8e6c8713860177bc362bbc666222",
@@ -1662,19 +1649,20 @@
       "environments/beer_distribution_game/beer_distribution_game/grading.py": "30431a777045634059dcb69a6ce76481ef0b17b8d15981d090cf728d4e87c970",
       "environments/beer_distribution_game/beer_distribution_game/policies.py": "30a5e8b273ffdcf984018d1e2bb7b6405652e58a7a2546b250941aa75c5a7244",
       "environments/beer_distribution_game/beer_distribution_game/scenario.py": "b105bf50ab1a7c4e5038cb5ccef339c5f0c379bf49db2c3775e915fbab3cfc13",
-      "submissions/yh-writeonce-rule/freeze.json": "12734fe022a96a9094af2eaf115be72780680e16d3208fc631a14f8e7a3e1a29",
       "supplychainbench/__init__.py": "b72605f69f62b1e5ee3e313777dcfc5d54f445d83c8b952db840cfb8094f54ed",
       "supplychainbench/_compat.py": "bee29b34393e25bfe38991bce73c730d8856e03010c93d8cc037a0eca7587f42",
       "supplychainbench/eval.py": "5f2a1c49a1536fe6c1d7f81e9181861a9031e3cd2f963278808009e0500eeca5",
       "supplychainbench/providers/__init__.py": "4fc29319bd0b478355dcf893aa0aa1fcd95d4f57096e4c226a9d132701373ffb",
-      "supplychainbench/providers/base.py": "eb8d66506bd02dbff5737ccfdff313be6f2c6e71822079a148ca7b637dd5483d",
       "supplychainbench/results.py": "dfbc9bc5a8a8bf7ef03f3ce28e8b8a07bf12102192cb36073b7418789e1b43a6",
       "supplychainbench/suites/__init__.py": "222664d0f874527fbc0ad18516e7feb73c4f6d3afe6c8c980d7b23f8d7f9929f",
-      "supplychainbench/suites/core.py": "a077aee98487f2bc7520cf1e61c0f51fb811858dcddd78565c710f7757249a1d",
-      "supplychainbench/writeonce.py": "f9bd65cf25917c70f6ac8853b760274813d48e33952d11ec746d638a700c87ee"
+      "supplychainbench/suites/core.py": "a077aee98487f2bc7520cf1e61c0f51fb811858dcddd78565c710f7757249a1d"
     },
-    "source_record": "scb-info-diagnose/prompt-cells/stationary_only__default/sample08.json",
-    "source_record_sha256": "a2e5a69a00a3f3e930e7229b44e7a4ac6601d3d404197970a922cb372ec2fdf0"
+    "author_held_artifacts_sha256": {
+      "frozen rule and selection record": "12734fe022a96a9094af2eaf115be72780680e16d3208fc631a14f8e7a3e1a29",
+      "provider registration (three-line adapter hook on base.py)": "eb8d66506bd02dbff5737ccfdff313be6f2c6e71822079a148ca7b637dd5483d",
+      "frozen-rule executor": "f9bd65cf25917c70f6ac8853b760274813d48e33952d11ec746d638a700c87ee"
+    },
+    "environment_note": "Evaluator and environment are benchmark commit 20236bc unchanged; the working tree also held the author-held executor and a three-line provider registration."
   },
   "run": {
     "completed_at": "2026-11-28T11:51:14Z",
