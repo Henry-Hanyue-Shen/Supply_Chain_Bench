@@ -7,7 +7,7 @@ Only complete, fully protocol-clean active runs receive ranks. Unranked runs rem
 | Rank | Model | Normalized score | Mean cost | Clean | Status |
 | ---: | --- | ---: | ---: | ---: | --- |
 | 1 | `agent:adaptive` | 73.86 | 388.84 | 16/16 | ranked |
-| 2 | `YH Write-Once Rule` | 61.47 | 467.22 | 16/16 | ranked |
+| 2 | `YH Write-Once Rule` | 65.67 | 437.38 | 16/16 | ranked |
 | 3 | `GPT-5.6 Sol` | 43.61 | 658.56 | 16/16 | ranked |
 | 4 | `Grok 4.6` | 42.09 | 682.38 | 16/16 | ranked |
 | 5 | `Grok 4.5` | 29.78 | 964.56 | 16/16 | ranked |
