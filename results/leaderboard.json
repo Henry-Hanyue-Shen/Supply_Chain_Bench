@@ -61,11 +61,11 @@
           "aggregate": {
             "episodes_attempted": 16,
             "failed_seeds": [],
-            "mean_adaptation_improvement": 17.6328125,
-            "mean_local_cost": 467.21875,
-            "mean_per_episode_score": 57.62580126027442,
+            "mean_adaptation_improvement": 20.244791666666668,
+            "mean_local_cost": 437.375,
+            "mean_per_episode_score": 64.17300130847785,
             "mean_reference_cost_on_clean": 287.21875,
-            "normalized_score": 61.474148886362116,
+            "normalized_score": 65.66876250357245,
             "protocol_clean_episodes": 16,
             "protocol_clean_seeds": [
               "0fa94b60e8eb54e2",
@@ -88,9 +88,9 @@
             "protocol_coverage": 1.0,
             "protocol_failure_episodes": 0,
             "protocol_failure_rate": 0.0,
-            "stderr_adaptation_improvement": 3.1329025513519184,
-            "stderr_local_cost": 67.57521995200977,
-            "stderr_per_episode_score": 2.4845403953244536
+            "stderr_adaptation_improvement": 3.2015098683154637,
+            "stderr_local_cost": 74.79531096042497,
+            "stderr_per_episode_score": 1.5993827269956402
           },
           "model": "YH Write-Once Rule",
           "model_identifier": "agent:yh-writeonce-rule",
@@ -98,14 +98,14 @@
           "publication_status": "active",
           "ranked": true,
           "run": {
-            "completed_at": "2026-11-28T11:51:14Z",
+            "completed_at": "2026-11-28T13:30:00Z",
             "git_commit": "20236bc454b23a2433f14106ef9cb7a7dd1b1590",
             "git_worktree_dirty": true,
             "python_version": "3.12.3",
             "run_kind": "evaluated",
-            "started_at": "2026-11-28T11:51:14Z",
+            "started_at": "2026-11-28T13:30:00Z",
             "status": "complete",
-            "timestamp": "2026-11-28T11:51:14Z"
+            "timestamp": "2026-11-28T13:30:00Z"
           },
           "suite": "standard",
           "unranked_reason": null
