@@ -2,7 +2,7 @@
 
 **Normalized score: 65.67** on the 16 frozen `standard` seeds (mean cost 437.38, 16/16 protocol-clean).
 
-**Authors:** Hanyue Shen, Xinling Liao, Yi'ou Yu, William Eiers (YH Intelligence Technology).
+**Authors:** Hanyue Shen, Xinling Liao, Yi'ou Yu (YH Intelligence Technology); William Eiers (Stevens Institute of Technology).
 
 DeepSeek V4 Pro writes one ordering rule offline, at design time. The frozen rule places every weekly order with zero LLM calls at run time. It reads the wholesaler observation the standard protocol sends each week and keeps its own demand history within the episode.
 
